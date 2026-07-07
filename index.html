@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seedis — Invista e Cresça</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;500;600;700&display=swap');
+
+  :root{
+    --green:#16a34a;
+    --green-bright:#22c55e;
+    --cyan:#22d3ee;
+    --leaf:#34d399;
+    --bg:#08110d;
+    --bg-soft:#0e1b14;
+    --card:#0f1f18;
+    --border:#1e3327;
+    --cream:#f4f1e8;
+    --text:#e8f0ea;
+    --muted:#8aa596;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Nunito Sans',system-ui,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    word-wrap:break-word;
+  }
+  h1,h2,h3,p{overflow-wrap:break-word}
+  ::selection{background:var(--green);color:#fff}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---- top bar ---- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 24px;max-width:1080px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand svg{width:38px;height:38px;flex-shrink:0}
+  .brand span{font-family:'Fraunces',serif;font-weight:700;font-size:26px;letter-spacing:-.5px}
+  .lang{
+    display:flex;gap:2px;background:var(--card);border:1px solid var(--border);
+    border-radius:100px;padding:3px;font-size:13px;font-weight:700;
+  }
+  .lang button{
+    background:none;border:none;color:var(--muted);cursor:pointer;
+    padding:6px 13px;border-radius:100px;font-weight:700;font-family:inherit;transition:.2s;
+  }
+  .lang button.on{background:var(--green);color:#fff}
+
+  /* ---- hero ---- */
+  .hero{padding:70px 0 50px;text-align:center;position:relative;overflow:hidden}
+  .seed-stage{
+    width:120px;height:120px;margin:0 auto 30px;position:relative;
+  }
+  .seed-stage svg{width:100%;height:100%;overflow:hidden}
+  /* animação de crescimento do broto */
+  .stem{stroke-dasharray:120;stroke-dashoffset:120;animation:grow 1.4s .3s ease forwards}
+  .leaf-l{opacity:0;transform-origin:74px 66px;transform:scale(0);animation:pop .5s 1.3s cubic-bezier(.34,1.56,.64,1) forwards}
+  .leaf-r{opacity:0;transform-origin:74px 54px;transform:scale(0);animation:pop .5s 1.1s cubic-bezier(.34,1.56,.64,1) forwards}
+  .bar{opacity:0;transform-origin:bottom;transform:scaleY(0);animation:rise .5s ease forwards}
+  .bar1{animation-delay:1.6s}
+  .bar2{animation-delay:1.75s}
+  @keyframes grow{to{stroke-dashoffset:0}}
+  @keyframes pop{to{opacity:1;transform:scale(1)}}
+  @keyframes rise{to{opacity:1;transform:scaleY(1)}}
+
+  .eyebrow{
+    display:inline-block;color:var(--leaf);font-weight:700;font-size:13px;
+    letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(26px,6vw,60px);line-height:1.12;letter-spacing:0;
+    margin-bottom:22px;
+    max-width:100%;
+    overflow-wrap:break-word;word-break:break-word;hyphens:none;
+    padding:0 4px;
+  }
+  h1 .accent{
+    display:inline-block;
+    background:linear-gradient(105deg,var(--green-bright),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    font-style:italic;
+  }
+  .lead{
+    font-size:clamp(17px,2.2vw,21px);color:var(--muted);
+    max-width:560px;margin:0 auto 38px;
+  }
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;
+    padding:16px 30px;border-radius:100px;border:none;transition:.2s;text-decoration:none;display:inline-block;
+  }
+  .btn-primary{background:linear-gradient(105deg,var(--green),var(--green-bright));color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(34,197,94,.5)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{border-color:var(--leaf);color:var(--leaf)}
+
+  /* ---- problem / solution ---- */
+  .section{padding:64px 0}
+  .sec-title{
+    font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,38px);
+    letter-spacing:-1px;margin-bottom:14px;text-align:center;
+  }
+  .sec-sub{text-align:center;color:var(--muted);max-width:520px;margin:0 auto 44px;font-size:17px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:30px 26px;transition:.25s;
+  }
+  .card:hover{border-color:var(--green);transform:translateY(-4px)}
+  .card .ico{
+    width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(34,197,94,.12);margin-bottom:18px;font-size:24px;
+  }
+  .card h3{font-size:19px;font-weight:700;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* ---- contrast strip ---- */
+  .contrast{
+    background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  }
+  .contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .contrast-col{padding:50px 40px}
+  .contrast-col:first-child{border-right:1px solid var(--border)}
+  .contrast-col h4{font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;font-weight:700}
+  .contrast-col.bad h4{color:#f87171}
+  .contrast-col.good h4{color:var(--leaf)}
+  .contrast-col ul{list-style:none}
+  .contrast-col li{padding:9px 0 9px 30px;position:relative;color:var(--muted)}
+  .contrast-col li::before{position:absolute;left:0}
+  .bad li::before{content:"✕";color:#f87171}
+  .good li{color:var(--text)}
+  .good li::before{content:"✓";color:var(--leaf)}
+
+  /* ---- signup ---- */
+  .signup{padding:80px 0;text-align:center}
+  .form-card{
+    background:linear-gradient(160deg,var(--card),var(--bg-soft));
+    border:1px solid var(--border);border-radius:26px;padding:48px 40px;max-width:540px;margin:0 auto;
+  }
+  .form-card h2{font-family:'Fraunces',serif;font-weight:600;font-size:30px;letter-spacing:-.8px;margin-bottom:12px}
+  .form-card p.sub{color:var(--muted);margin-bottom:30px}
+  .field{margin-bottom:16px;text-align:left}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:7px}
+  .field input,.field select{
+    width:100%;padding:15px 17px;border-radius:13px;font-size:15px;font-family:inherit;
+    background:var(--bg);border:1px solid var(--border);color:var(--text);transition:.2s;
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--green)}
+  .price-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .price-opt{position:relative}
+  .price-opt input{position:absolute;opacity:0;pointer-events:none}
+  .price-opt label{
+    display:block;text-align:center;padding:14px 8px;border-radius:13px;
+    background:var(--bg);border:1px solid var(--border);cursor:pointer;transition:.2s;
+    font-size:14px;font-weight:600;color:var(--text);margin:0;
+  }
+  .price-opt input:checked + label{border-color:var(--green);background:rgba(34,197,94,.12);color:var(--leaf)}
+  .form-card .btn-primary{width:100%;margin-top:8px;padding:17px}
+  .thanks{display:none;padding:20px 0}
+  .thanks .big{font-size:52px;margin-bottom:14px}
+  .thanks h2{color:var(--leaf)}
+  .privacy{font-size:12.5px;color:var(--muted);margin-top:18px}
+
+  /* ---- telas ilustrativas (mockups) ---- */
+  .screens{padding:64px 0}
+  .phone-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+  .phone{
+    background:#0c1712;border:1px solid var(--border);border-radius:22px;
+    padding:14px 12px;overflow:hidden;position:relative;
+  }
+  .phone-cap{font-size:11px;color:var(--leaf);font-weight:700;letter-spacing:.5px;text-align:center;margin-bottom:12px;text-transform:uppercase}
+  .m-head{display:flex;align-items:center;gap:6px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+  .m-head svg{width:18px;height:18px}
+  .m-head b{font-family:'Fraunces',serif;font-size:14px}
+  .m-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:11px}
+  .m-tk{font-weight:700;font-size:12px}
+  .m-nm{color:var(--muted);font-size:9px}
+  .m-up{color:#22c55e;font-weight:700}
+  .m-dn{color:#f87171;font-weight:700}
+  .m-pill{display:inline-block;padding:3px 8px;border-radius:100px;font-size:9px;font-weight:700}
+  .m-buy{background:rgba(34,197,94,.15);color:#4ade80}
+  .m-sell{background:rgba(248,113,113,.15);color:#f87171}
+  .m-bar{height:5px;border-radius:3px;background:linear-gradient(90deg,#22c55e,#facc15,#f87171);margin-top:4px;position:relative}
+  .m-bar::after{content:"";position:absolute;top:-2px;width:9px;height:9px;border-radius:50%;background:#fff;left:60%}
+  .donut-wrap{display:flex;justify-content:center;padding:14px 0}
+  .m-legend{font-size:9px;color:var(--muted);display:flex;align-items:center;gap:5px;padding:3px 0}
+  .m-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+  .m-big{font-size:18px;font-weight:800;font-family:'Fraunces',serif}
+  .m-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+  /* ---- footer ---- */
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
+  .disclaimer{max-width:620px;margin:14px auto 0;font-size:12px;opacity:.7;line-height:1.5}
+
+  @media(max-width:760px){
+    .cards{grid-template-columns:1fr}
+    .contrast-grid{grid-template-columns:1fr}
+    .contrast-col:first-child{border-right:none;border-bottom:1px solid var(--border)}
+    .hero{padding:40px 0 30px}
+    .phone-row{
+      grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;
+      overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;
+      -webkit-overflow-scrolling:touch;
+    }
+    .phone{scroll-snap-align:center}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .stem,.leaf-l,.leaf-r,.bar{animation:none;stroke-dashoffset:0;opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#22d3ee"/>
+          </linearGradient>
+          <linearGradient id="lf" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#4ade80"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="70" width="16" height="34" rx="5" fill="#22d3ee" opacity="0.5"/>
+        <rect x="38" y="54" width="16" height="50" rx="5" fill="#22d3ee" opacity="0.75"/>
+        <path d="M76,104 L76,46" stroke="url(#lg)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M76,54 C76,30 94,16 116,16 C116,40 98,54 76,54 Z" fill="url(#lf)"/>
+        <path d="M76,68 C76,50 60,38 42,38 C42,56 58,68 76,68 Z" fill="#34d399"/>
+      </svg>
+      <span>seedis</span>
+    </div>
+    <div class="lang">
+      <button class="on" onclick="setLang('pt',this)">PT</button>
+      <button onclick="setLang('en',this)">EN</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="seed-stage">
+      <svg viewBox="0 0 148 130" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#22d3ee"/>
+          </linearGradient>
+          <linearGradient id="hf" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#4ade80"/>
+          </linearGradient>
+        </defs>
+        <rect class="bar bar1" x="14" y="70" width="18" height="34" rx="5" fill="#22d3ee" opacity="0.5"/>
+        <rect class="bar bar2" x="40" y="54" width="18" height="50" rx="5" fill="#22d3ee" opacity="0.75"/>
+        <path class="stem" d="M74,104 L74,44" stroke="url(#hg)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path class="leaf-r" d="M74,54 C74,28 94,12 118,12 C118,38 98,54 74,54 Z" fill="url(#hf)"/>
+        <path class="leaf-l" d="M74,68 C74,48 56,36 36,36 C36,56 54,68 74,68 Z" fill="#34d399"/>
+      </svg>
+    </div>
+    <span class="eyebrow" data-i="eyebrow">Chega em breve</span>
+    <h1 data-i="h1">Acompanhe seus investimentos <span class="accent">de forma simples</span></h1>
+    <p class="lead" data-i="lead">O app de carteira feito para quem está começando. Sem telas poluídas, sem termos complicados — só o que você precisa para investir com clareza e ver seu dinheiro crescer.</p>
+    <div class="cta-row">
+      <a href="#signup" class="btn btn-primary" data-i="cta1">Quero ser avisado no lançamento</a>
+      <a href="#como" class="btn btn-ghost" data-i="cta2">Ver como funciona</a>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="section wrap" id="como">
+    <h2 class="sec-title" data-i="sec1title">Feito para descomplicar</h2>
+    <p class="sec-sub" data-i="sec1sub">Os apps de investimento costumam assustar quem está começando. O Seedis nasceu para ser diferente.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ico">🌱</div>
+        <h3 data-i="c1t">Simples de verdade</h3>
+        <p data-i="c1p">Cadastre suas ações e veja tudo numa tela clara: quanto investiu, quanto vale hoje e quanto ganhou ou perdeu.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔔</div>
+        <h3 data-i="c2t">Alertas de preço</h3>
+        <p data-i="c2p">Defina o preço que você quer comprar ou vender e receba um aviso quando a ação chegar lá. Sem ficar olhando o tempo todo.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📊</div>
+        <h3 data-i="c3t">Sua carteira organizada</h3>
+        <p data-i="c3p">Acompanhe dividendos, distribua entre núcleo e satélite, e exporte relatórios. Tudo no seu ritmo de iniciante.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTRASTE -->
+  <section class="contrast">
+    <div class="wrap contrast-grid">
+      <div class="contrast-col bad">
+        <h4 data-i="badtitle">Outros apps</h4>
+        <ul>
+          <li data-i="bad1">Telas cheias de gráficos que você não entende</li>
+          <li data-i="bad2">Termos técnicos sem explicação</li>
+          <li data-i="bad3">Feitos para quem já é experiente</li>
+          <li data-i="bad4">Você desiste antes de começar</li>
+        </ul>
+      </div>
+      <div class="contrast-col good">
+        <h4 data-i="goodtitle">Seedis</h4>
+        <ul>
+          <li data-i="good1">Uma tela limpa, só com o que importa</li>
+          <li data-i="good2">Linguagem que qualquer um entende</li>
+          <li data-i="good3">Pensado para o seu primeiro passo</li>
+          <li data-i="good4">Você começa hoje, com confiança</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section class="screens wrap">
+    <h2 class="sec-title" data-i="scrtitle">Veja o Seedis por dentro</h2>
+    <p class="sec-sub" data-i="scrsub">Telas ilustrativas com dados de exemplo, para você ter uma ideia de como é simples.</p>
+    <div class="phone-row">
+
+      <!-- Tela 1: Carteira -->
+      <div class="phone">
+        <div class="phone-cap" data-i="scr1">Carteira</div>
+        <div class="m-head">
+          <svg viewBox="0 0 130 130"><defs><linearGradient id="mg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M76,104 L76,52" stroke="url(#mg1)" stroke-width="10" stroke-linecap="round"/><path d="M76,58 C76,36 94,22 114,22 C114,44 96,58 76,58 Z" fill="#34d399"/></svg>
+          <b>seedis</b>
+        </div>
+        <div class="m-row"><div><div class="m-tk">AAPL</div><div class="m-nm">Apple Inc</div></div><div style="text-align:right"><div>$232,80</div><div class="m-up">+1,2%</div></div></div>
+        <div class="m-row"><div><div class="m-tk">MSFT</div><div class="m-nm">Microsoft</div></div><div style="text-align:right"><div>$418,50</div><div class="m-up">+0,6%</div></div></div>
+        <div class="m-row"><div><div class="m-tk">VALE</div><div class="m-nm">Vale S.A.</div></div><div style="text-align:right"><div>$11,20</div><div class="m-dn">-0,8%</div></div></div>
+        <div class="m-row" style="border:none"><div><div class="m-tk">VOO</div><div class="m-nm">Vanguard S&P 500</div></div><div style="text-align:right"><div>$545,10</div><div class="m-up">+0,9%</div></div></div>
+      </div>
+
+      <!-- Tela 2: Alertas -->
+      <div class="phone">
+        <div class="phone-cap" data-i="scr2">Alertas de preço</div>
+        <div class="m-head"><b data-i="scr2h">Meus alertas</b></div>
+        <div class="m-row"><div><div class="m-tk">NVDA</div><div class="m-nm" data-i="al1">Avisar ao cair para</div></div><span class="m-pill m-buy">▼ $118,00</span></div>
+        <div class="m-row"><div><div class="m-tk">KO</div><div class="m-nm" data-i="al2">Avisar ao cair para</div></div><span class="m-pill m-buy">▼ $60,00</span></div>
+        <div class="m-row"><div><div class="m-tk">AAPL</div><div class="m-nm" data-i="al3">Avisar ao subir para</div></div><span class="m-pill m-sell">▲ $250,00</span></div>
+        <div class="m-row" style="border:none"><div><div class="m-tk">MSFT</div><div class="m-nm" data-i="al4">Avisar ao subir para</div></div><span class="m-pill m-sell">▲ $440,00</span></div>
+      </div>
+
+      <!-- Tela 3: Distribuição -->
+      <div class="phone">
+        <div class="phone-cap" data-i="scr3">Distribuição</div>
+        <div class="m-head"><b data-i="scr3h">Núcleo & Satélite</b></div>
+        <div class="donut-wrap">
+          <svg width="100" height="100" viewBox="0 0 42 42">
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#1e3327" stroke-width="6"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#22c55e" stroke-width="6" stroke-dasharray="70 30" stroke-dashoffset="25"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#22d3ee" stroke-width="6" stroke-dasharray="30 70" stroke-dashoffset="-45"/>
+          </svg>
+        </div>
+        <div class="m-legend"><span class="m-dot" style="background:#22c55e"></span> <span data-i="dist1">Núcleo (longo prazo)</span> — 70%</div>
+        <div class="m-legend"><span class="m-dot" style="background:#22d3ee"></span> <span data-i="dist2">Satélite (curto prazo)</span> — 30%</div>
+      </div>
+
+      <!-- Tela 4: Análise -->
+      <div class="phone">
+        <div class="phone-cap" data-i="scr4">Pesquisar ação</div>
+        <div class="m-head"><b>AAPL · Apple Inc</b></div>
+        <div style="display:flex;justify-content:space-between;margin:8px 0">
+          <div><div class="m-lbl" data-i="an1">Preço atual</div><div class="m-big">$232,80</div></div>
+          <div style="text-align:right"><div class="m-lbl" data-i="an2">Hoje</div><div class="m-big m-up">+1,2%</div></div>
+        </div>
+        <div class="m-lbl" data-i="an3" style="margin-top:8px">Faixa 30 dias</div>
+        <div class="m-bar"></div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:4px"><span>$210,50</span><span>$245,90</span></div>
+        <div class="m-lbl" data-i="an4" style="margin-top:12px">Notícias recentes</div>
+        <div style="font-size:9px;color:var(--text);margin-top:4px;line-height:1.4" data-i="an5">Apple anuncia novos produtos e ações reagem em alta…</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section class="signup wrap" id="signup">
+    <div class="form-card">
+      <div id="formView">
+        <h2 data-i="ftitle">Entre na lista de espera</h2>
+        <p class="sub" data-i="fsub">Seja um dos primeiros a usar o Seedis. Deixe seu e-mail e nos ajude a construir o app com uma pergunta rápida.</p>
+        <form id="waitForm" onsubmit="return submitForm(event)">
+          <div class="field">
+            <label data-i="lblemail">Seu e-mail</label>
+            <input type="email" required placeholder="voce@email.com" id="email">
+          </div>
+          <div class="field">
+            <label data-i="lblprice">Quanto você pagaria por mês por um app assim?</label>
+            <div class="price-opts">
+              <div class="price-opt"><input type="radio" name="price" id="p0" value="Não pagaria" required><label for="p0" data-i="pr0">Não pagaria</label></div>
+              <div class="price-opt"><input type="radio" name="price" id="p1" value="Até R$10"><label for="p1" data-i="pr1">Até R$ 10</label></div>
+              <div class="price-opt"><input type="radio" name="price" id="p2" value="R$10-25"><label for="p2" data-i="pr2">R$ 10 a 25</label></div>
+              <div class="price-opt"><input type="radio" name="price" id="p3" value="Mais de R$25"><label for="p3" data-i="pr3">Mais de R$ 25</label></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i="fbtn">Entrar na lista</button>
+        </form>
+        <p class="privacy" data-i="priv">Seu e-mail será usado só para avisar sobre o lançamento. Sem spam.</p>
+      </div>
+      <div class="thanks" id="thanksView">
+        <div class="big">🌱</div>
+        <h2 data-i="thx">Você está na lista!</h2>
+        <p class="sub" data-i="thxsub">Obrigada por acreditar no Seedis. Avisaremos assim que o app estiver pronto.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand" style="justify-content:center;margin-bottom:8px">
+      <span style="font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--text)">seedis</span>
+    </div>
+    <div data-i="foot">Invista · Cresça · © 2026 Seedis</div>
+    <p class="disclaimer" data-i="disc">O Seedis é uma ferramenta de organização e acompanhamento de investimentos. Não é uma consultoria de investimentos licenciada e não faz recomendações de compra ou venda. Decisões de investimento são de responsabilidade do usuário.</p>
+  </footer>
+
+<script>
+  // ---- traduções ----
+  const T = {
+    pt:{
+      eyebrow:"Chega em breve",
+      h1:'Acompanhe seus investimentos <span class="accent">de forma simples</span>',
+      lead:"O app de carteira feito para quem está começando. Sem telas poluídas, sem termos complicados — só o que você precisa para investir com clareza e ver seu dinheiro crescer.",
+      cta1:"Quero ser avisado no lançamento",
+      cta2:"Ver como funciona",
+      sec1title:"Feito para descomplicar",
+      sec1sub:"Os apps de investimento costumam assustar quem está começando. O Seedis nasceu para ser diferente.",
+      scrtitle:"Veja o Seedis por dentro",
+      scrsub:"Telas ilustrativas com dados de exemplo, para você ter uma ideia de como é simples.",
+      scr1:"Carteira", scr2:"Alertas de preço", scr2h:"Meus alertas",
+      scr3:"Distribuição", scr3h:"Núcleo & Satélite", scr4:"Pesquisar ação",
+      al1:"Avisar ao cair para", al2:"Avisar ao cair para", al3:"Avisar ao subir para", al4:"Avisar ao subir para",
+      dist1:"Núcleo (longo prazo)", dist2:"Satélite (curto prazo)",
+      an1:"Preço atual", an2:"Hoje", an3:"Faixa 30 dias", an4:"Notícias recentes",
+      an5:"Apple anuncia novos produtos e ações reagem em alta…",
+      c1t:"Simples de verdade",
+      c1p:"Cadastre suas ações e veja tudo numa tela clara: quanto investiu, quanto vale hoje e quanto ganhou ou perdeu.",
+      c2t:"Alertas de preço",
+      c2p:"Defina o preço que você quer comprar ou vender e receba um aviso quando a ação chegar lá. Sem ficar olhando o tempo todo.",
+      c3t:"Sua carteira organizada",
+      c3p:"Acompanhe dividendos, distribua entre núcleo e satélite, e exporte relatórios. Tudo no seu ritmo de iniciante.",
+      badtitle:"Outros apps",
+      bad1:"Telas cheias de gráficos que você não entende",
+      bad2:"Termos técnicos sem explicação",
+      bad3:"Feitos para quem já é experiente",
+      bad4:"Você desiste antes de começar",
+      goodtitle:"Seedis",
+      good1:"Uma tela limpa, só com o que importa",
+      good2:"Linguagem que qualquer um entende",
+      good3:"Pensado para o seu primeiro passo",
+      good4:"Você começa hoje, com confiança",
+      ftitle:"Entre na lista de espera",
+      fsub:"Seja um dos primeiros a usar o Seedis. Deixe seu e-mail e nos ajude a construir o app com uma pergunta rápida.",
+      lblemail:"Seu e-mail",
+      lblprice:"Quanto você pagaria por mês por um app assim?",
+      pr0:"Não pagaria",pr1:"Até R$ 10",pr2:"R$ 10 a 25",pr3:"Mais de R$ 25",
+      fbtn:"Entrar na lista",
+      priv:"Seu e-mail será usado só para avisar sobre o lançamento. Sem spam.",
+      thx:"Você está na lista!",
+      thxsub:"Obrigada por acreditar no Seedis. Avisaremos assim que o app estiver pronto.",
+      foot:"Invista · Cresça · © 2026 Seedis",
+      disc:"O Seedis é uma ferramenta de organização e acompanhamento de investimentos. Não é uma consultoria de investimentos licenciada e não faz recomendações de compra ou venda. Decisões de investimento são de responsabilidade do usuário."
+    },
+    en:{
+      eyebrow:"Coming soon",
+      h1:'Track your investments <span class="accent">the simple way</span>',
+      lead:"The portfolio app built for beginners. No cluttered screens, no confusing jargon — just what you need to invest with clarity and watch your money grow.",
+      cta1:"Notify me at launch",
+      cta2:"See how it works",
+      sec1title:"Built to keep it simple",
+      sec1sub:"Investment apps tend to scare off beginners. Seedis was born to be different.",
+      scrtitle:"See inside Seedis",
+      scrsub:"Illustrative screens with sample data, to give you an idea of how simple it is.",
+      scr1:"Portfolio", scr2:"Price alerts", scr2h:"My alerts",
+      scr3:"Allocation", scr3h:"Core & Satellite", scr4:"Research a stock",
+      al1:"Notify when it drops to", al2:"Notify when it drops to", al3:"Notify when it rises to", al4:"Notify when it rises to",
+      dist1:"Core (long term)", dist2:"Satellite (short term)",
+      an1:"Current price", an2:"Today", an3:"30-day range", an4:"Recent news",
+      an5:"Apple announces new products and shares react with gains…",
+      c1t:"Truly simple",
+      c1p:"Add your stocks and see everything on one clear screen: what you invested, what it's worth today, and what you've gained or lost.",
+      c2t:"Price alerts",
+      c2p:"Set the price you want to buy or sell at and get notified when the stock reaches it. No need to watch all day.",
+      c3t:"Your portfolio, organized",
+      c3p:"Track dividends, split between core and satellite, and export reports. All at your own beginner's pace.",
+      badtitle:"Other apps",
+      bad1:"Screens full of charts you don't understand",
+      bad2:"Technical terms with no explanation",
+      bad3:"Built for people who are already experts",
+      bad4:"You give up before you start",
+      goodtitle:"Seedis",
+      good1:"A clean screen, only what matters",
+      good2:"Language anyone can understand",
+      good3:"Designed for your first step",
+      good4:"You start today, with confidence",
+      ftitle:"Join the waitlist",
+      fsub:"Be one of the first to use Seedis. Leave your email and help us build the app with one quick question.",
+      lblemail:"Your email",
+      lblprice:"How much would you pay per month for an app like this?",
+      pr0:"Wouldn't pay",pr1:"Up to $2",pr2:"$2 to $5",pr3:"More than $5",
+      fbtn:"Join the list",
+      priv:"Your email will only be used to notify you about the launch. No spam.",
+      thx:"You're on the list!",
+      thxsub:"Thank you for believing in Seedis. We'll let you know as soon as the app is ready.",
+      foot:"Invest · Grow · © 2026 Seedis",
+      disc:"Seedis is an investment tracking and organization tool. It is not a licensed investment advisor and does not make buy or sell recommendations. Investment decisions are the user's responsibility."
+    }
+  };
+
+  function setLang(lang, btn){
+    document.documentElement.lang = lang==='pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('[data-i]').forEach(el=>{
+      const key = el.getAttribute('data-i');
+      if(T[lang][key]!==undefined) el.innerHTML = T[lang][key];
+    });
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+
+  // ---- formulário (validação) ----
+  // Guarda as respostas na memória da sessão. Para receber de verdade, conectar a um
+  // serviço de formulário (ver instruções no arquivo de orientação).
+  const respostas = [];
+  function submitForm(e){
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const price = (document.querySelector('input[name=price]:checked')||{}).value || '';
+    respostas.push({email, price, when:new Date().toISOString()});
+    console.log('Nova resposta:', {email, price});
+    console.log('Todas as respostas até agora:', respostas);
+    document.getElementById('formView').style.display='none';
+    document.getElementById('thanksView').style.display='block';
+    return false;
+  }
+</script>
+</body>
+</html>

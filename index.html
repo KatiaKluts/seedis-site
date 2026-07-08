@@ -40,9 +40,11 @@
     display:flex;align-items:center;justify-content:space-between;
     padding:22px 24px;max-width:1080px;margin:0 auto;
   }
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand svg{width:38px;height:38px;flex-shrink:0}
-  .brand span{font-family:'Fraunces',serif;font-weight:700;font-size:26px;letter-spacing:-.5px}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand svg{width:50px;height:50px;flex-shrink:0}
+  .brand-text{display:flex;flex-direction:column;line-height:1}
+  .brand span{font-family:'Fraunces',serif;font-weight:700;font-size:34px;letter-spacing:-.5px}
+  .brand-tag{font-family:'Nunito Sans',sans-serif;font-size:13px;font-weight:700;letter-spacing:2.2px;color:var(--muted);margin-top:5px}
   .lang{
     display:flex;gap:2px;background:var(--card);border:1px solid var(--border);
     border-radius:100px;padding:3px;font-size:13px;font-weight:700;
@@ -86,7 +88,6 @@
     display:inline-block;
     background:linear-gradient(105deg,var(--green-bright),var(--cyan));
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    font-style:italic;
   }
   .lead{
     font-size:clamp(17px,2.2vw,21px);color:var(--muted);
@@ -237,7 +238,10 @@
         <path d="M76,54 C76,30 94,16 116,16 C116,40 98,54 76,54 Z" fill="url(#lf)"/>
         <path d="M76,68 C76,50 60,38 42,38 C42,56 58,68 76,68 Z" fill="#34d399"/>
       </svg>
-      <span>seedis</span>
+      <div class="brand-text">
+        <span>seedis</span>
+        <small class="brand-tag" data-i="brandtag">INVISTA &amp; CRESÇA</small>
+      </div>
     </div>
     <div class="lang">
       <button class="on" onclick="setLang('pt',this)">PT</button>
@@ -418,7 +422,7 @@
     <div class="brand" style="justify-content:center;margin-bottom:8px">
       <span style="font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--text)">seedis</span>
     </div>
-    <div data-i="foot">Invista · Cresça · © 2026 Seedis</div>
+    <div data-i="foot">Invista &amp; Cresça · © 2026 Seedis</div>
     <p class="disclaimer" data-i="disc">O Seedis é uma ferramenta de organização e acompanhamento de investimentos. Não é uma consultoria de investimentos licenciada e não faz recomendações de compra ou venda. Decisões de investimento são de responsabilidade do usuário.</p>
   </footer>
 
@@ -427,6 +431,7 @@
   const T = {
     pt:{
       eyebrow:"Chega em breve",
+      brandtag:"INVISTA &amp; CRESÇA",
       h1:'Acompanhe seus investimentos <span class="accent">de forma simples</span>',
       lead:"O app de carteira feito para quem está começando. Sem telas poluídas, sem termos complicados — só o que você precisa para investir com clareza e ver seu dinheiro crescer.",
       cta1:"Quero ser avisado no lançamento",
@@ -466,11 +471,12 @@
       priv:"Seu e-mail será usado só para avisar sobre o lançamento. Sem spam.",
       thx:"Você está na lista!",
       thxsub:"Obrigada por acreditar no Seedis. Avisaremos assim que o app estiver pronto.",
-      foot:"Invista · Cresça · © 2026 Seedis",
+      foot:"Invista &amp; Cresça · © 2026 Seedis",
       disc:"O Seedis é uma ferramenta de organização e acompanhamento de investimentos. Não é uma consultoria de investimentos licenciada e não faz recomendações de compra ou venda. Decisões de investimento são de responsabilidade do usuário."
     },
     en:{
       eyebrow:"Coming soon",
+      brandtag:"INVEST &amp; GROW",
       h1:'Track your investments <span class="accent">the simple way</span>',
       lead:"The portfolio app built for beginners. No cluttered screens, no confusing jargon — just what you need to invest with clarity and watch your money grow.",
       cta1:"Notify me at launch",
@@ -510,7 +516,7 @@
       priv:"Your email will only be used to notify you about the launch. No spam.",
       thx:"You're on the list!",
       thxsub:"Thank you for believing in Seedis. We'll let you know as soon as the app is ready.",
-      foot:"Invest · Grow · © 2026 Seedis",
+      foot:"Invest &amp; Grow · © 2026 Seedis",
       disc:"Seedis is an investment tracking and organization tool. It is not a licensed investment advisor and does not make buy or sell recommendations. Investment decisions are the user's responsibility."
     }
   };

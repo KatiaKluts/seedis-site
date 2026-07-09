@@ -532,18 +532,36 @@
   }
 
   // ---- formulário (validação) ----
-  // Guarda as respostas na memória da sessão. Para receber de verdade, conectar a um
-  // serviço de formulário (ver instruções no arquivo de orientação).
-  const respostas = [];
-  function submitForm(e){
+  // Envia os cadastros (e-mail + quanto pagaria) para o Formspree, que os encaminha
+  // para o e-mail da Kátia. Plano grátis: até 50 envios/mês.
+  async function submitForm(e){
     e.preventDefault();
     const email = document.getElementById('email').value;
     const price = (document.querySelector('input[name=price]:checked')||{}).value || '';
-    respostas.push({email, price, when:new Date().toISOString()});
-    console.log('Nova resposta:', {email, price});
-    console.log('Todas as respostas até agora:', respostas);
-    document.getElementById('formView').style.display='none';
-    document.getElementById('thanksView').style.display='block';
+    const btn = document.querySelector('#waitForm button[type=submit]');
+    const original = btn ? btn.textContent : '';
+    if (btn){ btn.textContent = '...'; btn.disabled = true; }
+    try {
+      const resp = await fetch('https://formspree.io/f/maqggowg', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          'Quanto pagaria': price,
+          idioma: document.documentElement.lang
+        })
+      });
+      if (resp.ok) {
+        document.getElementById('formView').style.display='none';
+        document.getElementById('thanksView').style.display='block';
+      } else {
+        if (btn){ btn.textContent = original; btn.disabled = false; }
+        alert('Ops, algo deu errado ao enviar. Tente novamente em instantes.');
+      }
+    } catch (err) {
+      if (btn){ btn.textContent = original; btn.disabled = false; }
+      alert('Sem conexão no momento. Verifique sua internet e tente de novo.');
+    }
     return false;
   }
 </script>
